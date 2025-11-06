@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<title>Exercice sur les boucles for</title>
+		<meta charset="UTF-8"/>
+		<script>
+			function boucle(){
+				var tab = new Array(5);
+				
+				for (var i=0;i<tab.length;i++)
+					{
+						tab[i]=i*i;					
+					}
+					
+				alert(tab);
+			}
+			
+			function boucle2(){
+				var longueur=parseInt(prompt('Quelle est la longueur souhaitée du tableau?'));
+				
+				var tab= new Array();
+				
+				for (var i=0;i<longueur;i++)
+					{
+						tab[i]=i*i;					
+					}
+					
+				alert(tab);
+			}			
+			
+		</script>
+	</head>
+	<body>
+		<h1>Boucles for</h1>
+		
+		<button onclick="boucle()">Cliquez-moi!</button>
+		<button onclick="boucle2()">Cliquez-moi aussi!</button>
+	</body>
+</html>

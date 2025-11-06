@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 11</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #fff;
+    }
+
+    .cadre {
+      width: 500px;
+      border: 1px solid black;
+      padding: 20px;
+      margin: 30px auto;
+      background-color: #f9f9f9;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    label {
+      display: inline-block;
+      width: 80px;
+    }
+
+    select, button {
+      margin-bottom: 10px;
+    }
+
+    button {
+      display: block;
+      margin-top: 10px;
+    }
+
+    #resultat {
+      margin-top: 15px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 80%;
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cadre">
+    <h2>Composez votre menu</h2>
+    <p>Choisissez une entrée, un plat, un dessert puis appuyez sur le bouton "Envoyer".</p>
+
+    <label>Entrées :</label>
+    <select id="entree">
+      <option value="7">Salade de tomates</option>
+      <option value="8">Soupe</option>
+      <option value="9">Crudités</option>
+    </select><br>
+
+    <label>Plats :</label>
+    <select id="plat">
+      <option value="12">Lasagnes</option>
+      <option value="15">Steak frites</option>
+      <option value="13">Poulet rôti</option>
+    </select><br>
+
+    <label>Desserts :</label>
+    <select id="dessert">
+      <option value="7">Café</option>
+      <option value="6">Tarte</option>
+      <option value="8">Glace</option>
+    </select><br>
+
+    <button onclick="calculerTotal()">Envoyer</button>
+
+    <div id="resultat"></div>
+  </div>
+
+  <script>
+    function calculerTotal() {
+      // Récupération des valeurs
+      let entree = parseInt(document.getElementById("entree").value);
+      let plat = parseInt(document.getElementById("plat").value);
+      let dessert = parseInt(document.getElementById("dessert").value);
+
+      // Récupération des noms choisis
+      let nomEntree = document.getElementById("entree").options[document.getElementById("entree").selectedIndex].text;
+      let nomPlat = document.getElementById("plat").options[document.getElementById("plat").selectedIndex].text;
+      let nomDessert = document.getElementById("dessert").options[document.getElementById("dessert").selectedIndex].text;
+
+      // Calcul du total
+      let total = entree + plat + dessert;
+
+      // Affichage
+      document.getElementById("resultat").innerHTML = `
+        <span style="color:black;">
+          ${nomEntree} = ${entree} €<br>
+          ${nomPlat} = ${plat} €<br>
+          ${nomDessert} = ${dessert} €<br><br>
+          <b>Le total est de : ${total} euros.</b>
+        </span>
+      `;
+    }
+  </script>
+
+</body>
+</html>

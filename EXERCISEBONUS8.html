@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 8</title>
+</head>
+<body>
+  <h2>Exercice 8 - Prénoms dans un tableau</h2>
+  <button onclick="ajouterPrenoms()">Entrer des prénoms</button>
+
+  <script>
+    function ajouterPrenoms() {
+      let prenoms = [];
+      let continuer = true;
+
+      while (continuer) {
+        let prenom = prompt("Entrez un prénom (ou laissez vide pour arrêter) :");
+        if (prenom === "" || prenom === null) {
+          continuer = false;
+        } else {
+          prenoms.push(prenom);
+        }
+      }
+
+      alert("Les prénoms saisis sont : " + prenoms.join(", "));
+    }
+  </script>
+</body>
+</html>

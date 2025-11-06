@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 9</title>
+</head>
+<body>
+  <h2>Exercice 9 - Moyenne des étudiants</h2>
+  <button onclick="calculerMoyenne()">Entrer les notes</button>
+
+  <script>
+    function calculerMoyenne() {
+      let notes = [];
+      let continuer = true;
+
+      while (continuer) {
+        let note = prompt("Entrez une note (0-20) ou laissez vide pour arrêter :");
+        if (note === "" || note === null) {
+          continuer = false;
+        } else {
+          notes.push(Number(note));
+        }
+      }
+
+      if (notes.length > 0) {
+        let somme = 0;
+        for (let n of notes) somme += n;
+        let moyenne = somme / notes.length;
+        alert("Les notes : " + notes.join(", ") + "\nMoyenne : " + moyenne.toFixed(2));
+      } else {
+        alert("Aucune note saisie !");
+      }
+    }
+  </script>
+</body>
+</html>

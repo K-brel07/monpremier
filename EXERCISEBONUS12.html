@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 12</title>
+</head>
+<body>
+  <h2>Exercice 12 - Commentaire selon l’âge</h2>
+  <label>Entrez votre âge :</label>
+  <input type="number" id="age">
+  <button onclick="commentaire()">Valider</button>
+
+  <p id="resultat"></p>
+
+  <script>
+    function commentaire() {
+      let age = parseInt(document.getElementById("age").value);
+      let message = "";
+
+      if (age >= 1 && age <= 6) {
+        message = "Vous êtes un jeune enfant.";
+      } else if (age >= 7 && age <= 11) {
+        message = "Vous êtes un enfant qui a atteint l'âge de raison.";
+      } else if (age >= 12 && age <= 17) {
+        message = "Vous êtes un adolescent.";
+      } else if (age >= 18 && age <= 120) {
+        message = "Vous êtes un adulte.";
+      } else {
+        message = "Âge invalide.";
+      }
+
+      document.getElementById("resultat").innerHTML = message;
+    }
+  </script>
+</body>
+</html>
